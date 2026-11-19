@@ -113,6 +113,10 @@ python3 eval.py mine --cmd "$AGENT"
 
 Steps: [docs/your-own-skill.md](docs/your-own-skill.md)
 
+## Declutter a skill
+
+Too many tokens in your `SKILL.md`? [declutter/SKILL.md](declutter/SKILL.md) moves word lists into a check script and rules the model already follows into references, then proves nothing was lost. Worked example: avoid-ai-writing from 15,000 to 3,250 tokens with the same score, in [docs/declutter.md](docs/declutter.md).
+
 ## More
 
 - [How it works](docs/how-it-works.md): the files, test vs. eval, skill vs. plugin, sources
