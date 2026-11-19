@@ -34,7 +34,7 @@ Code checks passed 100% in every column, including no skill. Every fail is the j
 
 On the older model the script has work: it sent back about half the answers, mostly for em dashes. Without its word lists the 4,000-token skill alone drops to 44%; with the script it matches the full skill plus script, and beats the full skill alone.
 
-Same 7 clean-up requests, no skill, 3 runs each: Haiku 4.5 failed the code rules in 13 of 21 answers, Haiku 5.5 in 0 of 21. The deterministic half of the skill is what models like 4.5 needed. The lean version was not run on 4.5: the six sections it dropped are ones Haiku 5.5 fixes on its own, and no script guards them on an older model.
+Same 7 clean-up requests, no skill, 3 runs each: Haiku 4.5 failed the code rules in 13 of 21 answers, Haiku 5.5 in 0 of 21. The deterministic half of the skill is what models like 4.5 needed. The lean version was not run on 4.5: the six sections it dropped are ones Haiku 5.5 fixes on its own. Three of them now have a regex in `check.py` (inline-header lists, three or more stacked hyphenated modifiers, generic or too many headings), so an older model gets sent back for them at no prompt cost; copula avoidance, synonym cycling and promotional language have no script guard.
 
 ## Probes: which sections still earn their tokens (Haiku 5.5)
 

@@ -37,6 +37,21 @@ LABEL = re.compile(
     r"|\bhere(?:'s| is) where it gets (?:clever|interesting|good)\b", re.I)
 for m in LABEL.finditer(text):
     issues.append({"type": "self-labeling", "text": m.group(0), "suggestion": "cut the label; let the content show it"})
+
+# Three of the skill's structure rules that newer models follow on their own but older ones may not.
+# Inline-header lists: a bullet whose bold label is repeated as its first word ("**Speed:** Speed improved").
+for m in re.finditer(r"^\s*(?:[-*+]|\d+\.)\s+\*\*([A-Za-z]+)[^*\n]*\*\*:?\s+\1\b", text, re.M | re.I):
+    issues.append({"type": "inline-header", "text": m.group(0).strip(), "suggestion": "drop the bold label, start with the point"})
+# Hyphenated pairs: three or more hyphenated modifiers stacked with commas ("high-quality, well-architected, future-proof").
+for m in re.finditer(r"\b[a-z]+(?:-[a-z]+)+,\s+[a-z]+(?:-[a-z]+)+,\s+(?:and\s+)?[a-z]+(?:-[a-z]+)+\b", text, re.I):
+    issues.append({"type": "hyphen-stack", "text": m.group(0), "suggestion": "keep the one modifier that matters"})
+# Excessive structure: generic scaffolding headings, or more than 3 headings in under 300 words.
+heads = re.findall(r"^#{1,6}\s+(.+)$", text, re.M)
+generic = [h for h in heads if re.fullmatch(r"(?i)(overview|key points|summary|conclusion|introduction|details)\W*", h.strip())]
+if generic:
+    issues.append({"type": "generic-heading", "text": ", ".join(generic), "suggestion": "use headings that say something, or none"})
+if len(heads) > 3 and len(text.split()) < 300:
+    issues.append({"type": "too-many-headings", "text": f"{len(heads)} headings in {len(text.split())} words", "suggestion": "merge into prose"})
 for i in issues:
     hint = f" (try: {i['suggestion']})" if i.get("suggestion") else ""
     print(f"- {i['type']}: \"{i['text'][:60]}\"{hint}")
