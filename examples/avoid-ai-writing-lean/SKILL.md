@@ -40,7 +40,7 @@ Voice, context and `--iterate` options, and when each mode applies: `references/
 
 Run `python3 scripts/check.py < draft.txt` (Node 18+) on every draft and fix each finding it quotes; exit 0 means none are left. It covers the word, phrase, transition, formatting and chatbot-artifact rules and self-labeling lines ("That last move is the contrarian one"). Rule text, replacement table and P0–P2 severity tiers: `references/patterns.md`. Rhythm and vocabulary-diversity guidance: `references/rhythm.md`, open it when a rewrite still reads flat. Open either only to explain a flag or when the check can't run.
 
-The sections below are the judgment calls no script can make, and that Haiku 5.5 still gets wrong without this skill. Copula avoidance, synonym cycling, promotional language, inline-header lists, hyphenated pairs and excessive structure it already fixes on its own; their rules are in `references/patterns.md`.
+The sections below are the judgment calls no script can make, and that Haiku 5.5 still gets wrong without this skill. Copula avoidance, synonym cycling, promotional language, inline-header lists, hyphenated pairs and excessive structure it already fixes on its own; their rules are in `references/patterns.md`. Name-dropping, paragraph order and missing bridges need facts the input lacks: ask the writer (see the same file).
 
 ### Sentence structure
 - **"It's not X — it's Y" / "This isn't about X, it's about Y"**: Rewrite as a direct positive statement. Max one per piece, and only if it serves the argument.

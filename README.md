@@ -115,7 +115,16 @@ Steps: [docs/your-own-skill.md](docs/your-own-skill.md)
 
 ## Declutter a skill
 
-Too many tokens in your `SKILL.md`? [declutter/SKILL.md](declutter/SKILL.md) moves word lists into a check script and rules the model already follows into references, then proves nothing was lost. Worked example: avoid-ai-writing from 15,000 to 3,250 tokens with the same score, in [docs/declutter.md](docs/declutter.md).
+Too many tokens in your `SKILL.md`? [declutter/SKILL.md](declutter/SKILL.md) moves word lists into a check script and rules the model already follows into references, then tests that nothing was lost. Worked example: avoid-ai-writing from 15,000 to 3,300 tokens with no measurable loss on Haiku 5.5, in [docs/declutter.md](docs/declutter.md).
+
+`declutter/` is a complete skill with its own copy of `eval.py`. Install it for Claude Code, then ask your agent to "declutter my-skill":
+
+```bash
+cp -r declutter ~/.claude/skills/declutter          # all projects
+cp -r declutter .claude/skills/declutter            # this project only
+```
+
+Other agents that read the Agent Skills format: copy the folder into their skills directory.
 
 ## More
 
