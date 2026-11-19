@@ -117,14 +117,24 @@ Steps: [docs/your-own-skill.md](docs/your-own-skill.md)
 
 Too many tokens in your `SKILL.md`? [declutter/SKILL.md](declutter/SKILL.md) moves word lists into a check script and rules the model already follows into references, then tests that nothing was lost. Worked example: avoid-ai-writing from 15,000 to 3,300 tokens with no measurable loss on Haiku 5.5, in [docs/declutter.md](docs/declutter.md).
 
-`declutter/` is a complete skill with its own copy of `eval.py`. Install it for Claude Code, then ask your agent to "declutter my-skill":
+`declutter/` is a complete skill with its own copy of `eval.py`. Install it with one line, Claude Code or Codex:
 
-```bash
-cp -r declutter ~/.claude/skills/declutter          # all projects
-cp -r declutter .claude/skills/declutter            # this project only
+```sh
+npx skills add JohnSchweden/skill-eval-starter -g -a claude-code -a codex
 ```
 
-Other agents that read the Agent Skills format: copy the folder into their skills directory.
+Leave out `-g` to install it into the project you're in (`.claude/skills/` and `.agents/skills/`) instead of for your user. Use only `-a claude-code` or only `-a codex` if you have one of them.
+
+Claude Code only, as a plugin (type it inside Claude Code):
+
+```
+/plugin marketplace add JohnSchweden/skill-eval-starter
+/plugin install declutter@skill-eval-starter
+```
+
+Then ask your agent to "declutter my-skill", or call it: `/declutter` in Claude Code (`/declutter:declutter` with the plugin install), `$declutter` in Codex.
+
+Manual install: copy `declutter/` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex and other agents that read the Agent Skills format).
 
 ## More
 

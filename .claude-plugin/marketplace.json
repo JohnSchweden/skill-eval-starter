@@ -1,0 +1,17 @@
+{
+  "name": "skill-eval-starter",
+  "owner": {
+    "name": "JohnSchweden"
+  },
+  "metadata": {
+    "description": "skill-eval-starter: test and shrink agent skills."
+  },
+  "plugins": [
+    {
+      "name": "declutter",
+      "source": "./",
+      "description": "Shrink a bloated SKILL.md without losing quality: move deterministic rules into a check script, drop rules the model already follows, and prove it with probes and a before/after eval.",
+      "version": "1.0.0"
+    }
+  ]
+}
